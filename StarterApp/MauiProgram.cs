@@ -5,6 +5,7 @@ using StarterApp.Views;
 using System.Diagnostics;
 using StarterApp.Services;
 using StarterApp.Database.Data.Repositories;
+using AndroidX.ConstraintLayout.Core.State;
 
 
 namespace StarterApp;
@@ -21,10 +22,30 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
+        builder.Services.AddDbContext<AppDbContext>(options => { }, ServiceLifetime.Transient);
+        const bool useSharedApi = true;
 
-        builder.Services.AddDbContext<AppDbContext>();
+        if (useSharedApi)
+        {
+            var httpClient = new HttpClient
+            {
+                BaseAddress = new Uri("https://set09102-api.b-davison.workers.dev/")
+            };
+            builder.Services.AddSingleton(httpClient);
+            builder.Services.AddSingleton<IAuthenticationService, ApiAuthenticationService>();
+            builder.Services.AddSingleton<IItemRepository, ApiItemRepository>();
+            builder.Services.AddSingleton<IHireRepository, ApiHireRepository>();
+        }
+        else
+        {
+            builder.Services.AddDbContext<AppDbContext>();
+            builder.Services.AddSingleton<IAuthenticationService, LocalAuthenticationService>();
+            builder.Services.AddTransient<IItemRepository, ItemRepository>();
+            builder.Services.AddTransient<IHireRepository, ApiHireRepository>();
+        }
 
-        builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
+
+
         builder.Services.AddSingleton<INavigationService, NavigationService>();
 
         builder.Services.AddSingleton<AppShellViewModel>();
@@ -43,10 +64,19 @@ public static class MauiProgram
         builder.Services.AddTransient<UserDetailViewModel>();
         builder.Services.AddSingleton<TempViewModel>();
         builder.Services.AddTransient<TempPage>();
-        builder.Services.AddTransient<IItemRepository, ItemRepository>();
         builder.Services.AddTransient<IItemService, ItemService>();
         builder.Services.AddTransient<CreateItemPage>();
         builder.Services.AddTransient<CreateItemViewModel>();
+        builder.Services.AddTransient<ItemsListViewModel>();
+        builder.Services.AddTransient<ItemsListPage>();
+        builder.Services.AddTransient<ItemDetailViewModel>();
+        builder.Services.AddTransient<ItemDetailPage>();
+        builder.Services.AddTransient<MyItemsViewModel>();
+        builder.Services.AddTransient<MyItemsPage>();
+        builder.Services.AddTransient<ItemRequestsViewModel>();
+        builder.Services.AddTransient<ItemRequestsPage>();
+        builder.Services.AddTransient<EditItemViewModel>();
+        builder.Services.AddTransient<EditItemPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

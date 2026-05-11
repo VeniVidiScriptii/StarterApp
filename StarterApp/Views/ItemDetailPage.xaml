@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="StarterApp.Views.ItemDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding Title}">
+    
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                BackgroundColor="{AppThemeBinding Light=#FFEBEE, Dark=#1B0000}"
+                Stroke="{AppThemeBinding Light=#F44336, Dark=#ef5350}"
+                StrokeThickness="1"
+                Padding="15"
+                IsVisible="{Binding HasError}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Label Text="{Binding ErrorMessage}"
+                    TextColor="{AppThemeBinding Light=#D32F2F, Dark=#EF5350}"
+                    FontSize="14"/>
+                </Border>
+
+                <Label Grid.Row="1"
+                    Text="{Binding Item.Title}"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <Label Grid.Row="2"
+                    Text="{Binding Item.Dailyrate, StringFormat='£{0:F2} per day'}"
+                    FontSize="15"
+                    TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}"/>
+
+                <Border Grid.Row="3"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray700}}"
+                    StrokeThickness="1"
+                    Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding Item.Description}" FontSize="14" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Row="4" Spacing="10" IsVisible="{Binding IsNotOwner}">
+                        <Label Text="Which dates do you need this item?" FontSize="15" FontAttributes="Bold"/>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Start Date" FontAttributes="Bold"/>
+                            <DatePicker Date="{Binding StartDate}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="End Date" FontAttributes="Bold"/>
+                            <DatePicker Date="{Binding EndDate}"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Row="5"
+                        Text="Your item"
+                        FontSize="15"
+                        TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}"
+                        IsVisible="{Binding IsOwner}"/>
+
+                        <VerticalStackLayout Grid.Row="6" Spacing="10" IsVisible="{Binding IsNotOwner}">
+                            <Button Text="Request hire"
+                                Command="{Binding RequestHireCommand}"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                                TextColor="White"
+                                HeightRequest="50"
+                                CornerRadius="8"
+                                FontSize="15"
+                                FontAttributes="Bold"/>
+                            <ActivityIndicator IsVisible="{Binding IsBusy}"
+                                IsRunning="{Binding IsBusy}"
+                                Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                        </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+    
+    
+    
+    </ContentPage>

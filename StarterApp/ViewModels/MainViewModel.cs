@@ -112,6 +112,23 @@ public partial class MainViewModel : BaseViewModel
     {
         await Shell.Current.GoToAsync(nameof(Views.CreateItemPage));
     }
+    [RelayCommand]
+    private async Task NavigateToItemsListAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(Views.ItemsListPage));
+    }
+
+    [RelayCommand]
+    private async Task NavigateToItemRequestsAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(Views.ItemRequestsPage));
+    }
+
+    [RelayCommand]
+    private async Task NavigateToMyItemsAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(Views.MyItemsPage));
+    }
 
 
     /// @brief Navigates to the user list page

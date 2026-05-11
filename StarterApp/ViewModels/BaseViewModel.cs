@@ -58,4 +58,23 @@ public partial class BaseViewModel : ObservableObject
     {
         ClearError();
     }
+    ///<summary> centralises error handling, loading indicator and busy state for async ops to avoid 
+    /// repeating try/catch/finally in every ViewModel to keep DRY. </summary>
+    protected async Task RunWithBusyIndicator(Func<Task> action)
+    {
+        try
+        {
+            IsBusy = true;
+            ClearError();
+            await action();
+        }
+        catch (Exception ex)
+        {
+            SetError($"There's been an issue: {ex.Message}");
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 }

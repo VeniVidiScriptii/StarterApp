@@ -1,8 +1,7 @@
 using StarterApp.Database.Models;
 namespace StarterApp.Database.Data.Repositories;
-public interface IItemRepository
+public interface IItemRepository : IRepository<Item>
 {
-    Task<Item> CreateAsync(Item item);
-    Task<IEnumerable<Item>> GetAllAsync();
-    Task<Item?> GetByIdAsync(int id);
+    Task<IEnumerable<Item>> GetByOwnerAsync(int ownerId);
+    Task<bool> UpdateAsync(int id, string title, string description, decimal dailyRate);
 }

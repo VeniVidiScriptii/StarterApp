@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="StarterApp.Views.EditItemPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Binding Title">
+
+    <ScrollView>
+        <Grid Padding="30" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0"
+                BackgroundColor="{AppThemeBinding Light=#FFEBEE, Dark=#1B0000}"
+                Stroke="{AppThemeBinding Light=#F44336, Dark=#EF5350}"
+                StrokeThickness="1"
+                Padding="15"
+                IsVisible="{Binding HasError}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Label Text="{Binding ErrorMessage}"
+                    TextColor="{AppThemeBinding Light=#D32F2F, Dark=#EF5350}"
+                    FontSize="14"/>
+                </Border>
+                <VerticalStackLayout Grid.Row="1" Spacing="5">
+                    <Label Text="Title" FontAttributes="Bold" />
+                    <Border Stroke ="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding ItemTitle}"
+                                Placeholder="Enter Title"
+                                Margin="15,10"/>
+                        </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="2" Spacing="5">
+                    <Label Text="Description" FontAttributes="Bold" />
+                    <Border Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Editor Text="{Binding Description}"
+                            Placeholder="Describe your item"
+                            HeightRequest="100"
+                            Margin="15,10"/>
+                        </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="3" Spacing="5">
+                    <Label Text="Cost per Day" FontAttributes="Bold" />
+                    <Border Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray900}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry Text="{Binding DailyRate}"
+                            Placeholder="0.00"
+                            Keyboard="Numeric"
+                            Margin="15,10"/>
+                        </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="6" Spacing="5">
+                    <Button Text="Submit"
+                        Command="{Binding SaveItemCommand}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="White"
+                        HeightRequest="50"
+                        CornerRadius="8"
+                        FontSize="16"
+                        FontAttributes="Bold"/>
+                        <ActivityIndicator IsVisible="{Binding IsBusy}"
+                            IsRunning="{Binding IsBusy}"
+                            Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"/>
+                </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+    </ContentPage>
